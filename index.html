@@ -78,6 +78,8 @@ h1{font-size:clamp(30px,7vw,40px);line-height:1.05;margin:8px 0 6px;font-weight:
 .stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
 .mood{align-self:flex-start;background:var(--soft);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:800;color:var(--pop)}
 .sent{font-size:clamp(25px,6.2vw,36px);line-height:1.25;font-weight:800;margin:14px 0 6px;text-wrap:balance;min-height:3.75em}
+.why{background:var(--soft);border-left:5px solid var(--pop);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:16px;line-height:1.4}
+.why b{color:var(--pop)}.why small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .state{color:var(--mute);font-weight:700;min-height:26px}
 .state.warn{color:var(--pop)}
 .state.good{color:var(--ok)}
@@ -106,6 +108,7 @@ h1{font-size:clamp(30px,7vw,40px);line-height:1.05;margin:8px 0 6px;font-weight:
   <div class="stage">
     <span class="mood" id="mood"></span>
     <div class="sent" id="sent"></div>
+    <div class="why" id="why" hidden><b>Neden tekrar?</b> <span id="whyT"></span><small id="whyH"></small></div>
     <div class="state" id="state"></div>
     <div class="ctrl">
       <div class="side"><button class="arrow" id="prev" aria-label="Önceki cümle">‹</button></div>
@@ -189,6 +192,9 @@ try{ const h=decodeURIComponent(location.hash.slice(1)).trim(); if(h){ const [c,
 const order = redo || S.map((_,i)=>i);
 const redoKey = () => 'dinle-redo-'+speaker+'-'+(redo||[]).join('.');
 let redoStart = 0;
+let notes = {};
+const noteSlug = n => n.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').trim().replace(/[^a-z0-9]+/g,'-');
+async function loadNotes(){ if(!redo) return; try{ const r=await fetch('notlar/'+noteSlug(speaker)+'.json',{cache:'no-store'}); if(r.ok) notes=await r.json(); }catch(e){} }
 const redone = i => { const m=meta.get(i); return !!m && (m.t||0) > redoStart; };
 const code = ls('dinle-kod')||'';
 const canUp = () => UP.startsWith('https://') && !!code;
@@ -214,6 +220,7 @@ function show(i){
   $('lbl').textContent = recording ? 'Bitince durdur' : done ? 'Tekrar kaydetmek için dokun' : 'Kaydetmek için dokun';
   $('play').disabled=!done||recording; $('prev').disabled=recording||pos===0; $('next').disabled=recording||pos===order.length-1;
   if(!recording) state(done ? 'Kaydedildi ✓' : '', done ? 'good' : '');
+  const nt=notes[String(cur+1)]; $('why').hidden=!nt; if(nt){ $('whyT').textContent=nt.neden; $('whyH').textContent=nt.ipucu||''; }
 }
 const step = d => show(order[Math.max(0,Math.min(order.length-1,order.indexOf(cur)+d))]);
 function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.remove('on'),2600); }
@@ -340,6 +347,7 @@ async function begin(){
   const n=$('spk').value.trim(); if(!n){ $('spk').focus(); $('spk').placeholder='Önce adını yaz'; return; }
   speaker=n; ls('dinle-spk',n); await loadMeta();
   if(redo){ redoStart=+(ls(redoKey())||0); if(!redoStart){ redoStart=Date.now(); ls(redoKey(),String(redoStart)); } }
+  await loadNotes();
   stats(); screen('studio');
   show(redo ? (redo.find(i=>!redone(i)) ?? redo[0]) : +(ls('dinle-cur-'+speaker)||0)); pump();
   if(!db) toast('Bu tarayıcı kayıtları saklayamıyor; bitirince hemen indir.');

@@ -1,0 +1,102 @@
+{
+ "1": {
+  "neden": "Son kelime (“aldım”) kayıtta duyulmuyor.",
+  "ipucu": "Cümleyi tamamen bitirdikten sonra yarım saniye bekle, sonra durdur."
+ },
+ "19": {
+  "neden": "“top” kelimesi atlanmış.",
+  "ipucu": "Önceki kayıtta “Çocuklar parkta oynarken…” diye okunmuş."
+ },
+ "27": {
+  "neden": "“unutmuşum” yerine “unutmuşsun” okunmuş.",
+  "ipucu": "Kelimenin sonundaki “-um” ekine dikkat."
+ },
+ "38": {
+  "neden": "Metinde olmayan “çok” kelimesi eklenmiş.",
+  "ipucu": "“okumayı severim” — araya kelime ekleme."
+ },
+ "44": {
+  "neden": "“hiç” kelimesi atlanmış.",
+  "ipucu": "“Bu şarkıyı daha önce hiç duymuş muydun?”"
+ },
+ "76": {
+  "neden": "“bastonuna” yerine “bastonla” okunmuş.",
+  "ipucu": "Kelimeyi metinde yazdığı gibi oku: “bastonuna dayanarak”."
+ },
+ "96": {
+  "neden": "Son kelime “sustu” yerine “sus” gibi duyuluyor.",
+  "ipucu": "Kayıt kelime bitmeden durmuş olabilir; sonunda yarım saniye bekle."
+ },
+ "108": {
+  "neden": "Kayıt erken kesilmiş, sadece “Köyün” duyuluyor.",
+  "ipucu": "Cümlenin tamamını oku, bitince durdur."
+ },
+ "110": {
+  "neden": "“renge” yerine “rengi” okunmuş.",
+  "ipucu": "“kurşuni bir renge bürünmüş”"
+ },
+ "122": {
+  "neden": "“yayımlanmış” yerine “yayımlanmıştı” okunmuş.",
+  "ipucu": "Sona fazladan “-tı” eklenmiş."
+ },
+ "147": {
+  "neden": "Bambaşka bir cümle okunmuş: “Psikoloji bir bilim dalı değildir.”",
+  "ipucu": "Doğrusu: “Psikoloji, insan davranışlarını bilimsel yöntemlerle inceler.”"
+ },
+ "166": {
+  "neden": "“öğrencilerden” yerine “öğrencilerinden” okunmuş.",
+  "ipucu": "Fazladan “-in” eki var."
+ },
+ "183": {
+  "neden": "“endişelendim” yerine “endişeliyim” okunmuş.",
+  "ipucu": "Kelimeyi metindeki gibi oku."
+ },
+ "197": {
+  "neden": "“geri alabilseydim” yerine “geriye alabilsem” okunmuş.",
+  "ipucu": "İki kelime de değişmiş; metindeki gibi oku."
+ },
+ "239": {
+  "neden": "“yer alıyor” yerine “yer kaplıyor” okunmuş.",
+  "ipucu": "Kelimeyi metindeki gibi oku."
+ },
+ "244": {
+  "neden": "Son kelime (“geçirir”) kayıtta duyulmuyor.",
+  "ipucu": "Cümleyi bitirdikten sonra yarım saniye bekle, sonra durdur."
+ },
+ "250": {
+  "neden": "“cami” yerine “can” duyulmuş, araya “birçok” eklenmiş, “yapmıştır” da “yapmıştı” olmuş.",
+  "ipucu": "Cümleyi yavaşça, metindeki gibi oku."
+ },
+ "253": {
+  "neden": "“çevresini” yerine “çevresinde”, “birçok” yerine “birkaç” okunmuş.",
+  "ipucu": "İki kelimeye dikkat."
+ },
+ "256": {
+  "neden": "“üzerine” yerine “üzerinde” okunmuş.",
+  "ipucu": "“su üzerine boyalarla”"
+ },
+ "263": {
+  "neden": "“demle” yerine “demli” okunmuş.",
+  "ipucu": "“Su kaynadı, çayı demle.”"
+ },
+ "281": {
+  "neden": "“birikintilerinde” yerine “birikintilerini” okunmuş.",
+  "ipucu": "“su birikintilerinde zıplayarak”"
+ },
+ "319": {
+  "neden": "“okul” kelimesi atlanmış.",
+  "ipucu": "“eski bir okul arkadaşıma”"
+ },
+ "320": {
+  "neden": "“ailecek” yerine “ayrıca” gibi duyulmuş.",
+  "ipucu": "“ailecek” kelimesini net söyle."
+ },
+ "341": {
+  "neden": "“söylerdi” yerine “söyledi” okunmuş.",
+  "ipucu": "Sondaki “-rdi” ekine dikkat."
+ },
+ "346": {
+  "neden": "“mesafeyi” yerine “mesafeye” okunmuş.",
+  "ipucu": "“kısa bir mesafeyi bile”"
+ }
+}
