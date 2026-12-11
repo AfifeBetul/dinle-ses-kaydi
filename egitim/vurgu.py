@@ -243,7 +243,8 @@ def sapka_uygula(fon, kelime):
             if say in hedef:
                 j = i - 1
                 while j >= 0 and f[j] in 'ːˈˌ': j -= 1
-                if j >= 0 and f[j] in INCE: f[j] = INCE[f[j]]   # ince k: model 'c'yi az gördüğü için k+j
+                if j >= 0 and f[j] == 'k': f[i] = 'j' + f[i]       # ince k: model 'c'yi az gördüğü için k(ː)+j
+                elif j >= 0 and f[j] in INCE: f[j] = INCE[f[j]]
             say += 1
     return ''.join(f)
 
