@@ -34,6 +34,13 @@ ZAMAN_KISI = {'Aor','Fut','Prog1','Prog2','Narr'}
 KISI = {'A1sg','A2sg','A3sg','A1pl','A2pl','A3pl','Cop','Pres'}
 EKIN_ILK = {'ByDoingSo','When','AsLongAs'}
 
+OZEL = set()
+try:
+    for r in csv.DictReader(open('/home/claude/rtuk/rtuk_telaffuz_sozlugu.tsv', encoding='utf-8'), delimiter='\t'):
+        k = r['kelime'].strip()
+        if k[:1].isupper() and ' ' not in k: OZEL.add(low(k))
+except FileNotFoundError: pass
+
 def sezer(w):
     n = nv(w)
     if n <= 1: return 1
@@ -58,6 +65,7 @@ def kural(kelime, cumle_basi=False, sonda=False):
     kok = low(re.split(r"[’']", kelime)[0])
     if w in SOZLUK: return SOZLUK[w], 'sözlük'
     if kok in KOKSABIT and kok != w: return SOZLUK[kok], 'sözlük(kök)'
+    if kelime[:1].isupper() and kok in OZEL: return sezer(kok), 'özel ad (RTÜK)'
     ps = AN.analyze(kelime.replace("’","'"))
     ps = ps[0] if ps else []
     if not ps:
