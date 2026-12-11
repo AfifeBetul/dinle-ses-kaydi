@@ -211,3 +211,49 @@ def tam_duzelt(voice, metin, rapor=None, uzun=True, acik_e=True):
             parcalar[i] = yeni
         out.append(''.join(parcalar))
     return out
+
+# ---- 3. Şapka (^) kuralı: k, g, l'den sonra â/û inceltme işaretidir, uzunluk değil ----
+INCE = {'k': 'c', 'ɡ': 'ɟ', 'g': 'ɟ', 'ɫ': 'l'}
+def sapka_uygula(fon, kelime):
+    w = low(re.split(r"[’']", kelime)[0])
+    hedef = []; say = 0
+    for i, ch in enumerate(w):
+        if ch in TV:
+            if ch in 'âû' and i > 0 and w[i-1] in 'kgl': hedef.append(say)
+            say += 1
+    if not hedef: return fon
+    f = list(fon); say = 0
+    for i, c in enumerate(f):
+        if c in IV:
+            if say in hedef:
+                j = i - 1
+                while j >= 0 and f[j] in 'ːˈˌ': j -= 1
+                if j >= 0 and f[j] in INCE: f[j] = INCE[f[j]]
+            say += 1
+    return ''.join(f)
+
+def uzun_uygula(fon, bayrak):          # 2. sürüm: model uzunluğu az duyuruyor, çift işaret
+    out = []; say = 0
+    for c in fon:
+        if c == 'ː': continue
+        out.append(c)
+        if c in IV:
+            if say < len(bayrak) and bayrak[say]: out.append('ːː')
+            say += 1
+    return ''.join(out)
+
+_eski_tam = tam_duzelt
+def tam_duzelt(voice, metin, rapor=None, uzun=True, acik_e=True):
+    satirlar = _eski_tam(voice, metin, rapor, uzun, acik_e)
+    kelimeler = KELIME.findall(normalize(metin)); k = 0; out = []
+    for s in satirlar:
+        parcalar = re.split(r'(\s+)', s)
+        for i, p in enumerate(parcalar):
+            if not (p.strip() and any(c in IV for c in p)): continue
+            w = kelimeler[k] if k < len(kelimeler) else ''; k += 1
+            if w:
+                y = sapka_uygula(p, w)
+                if rapor is not None and y != p: rapor.append(f'{w}: şapka/inceltme {p} → {y}')
+                parcalar[i] = y
+        out.append(''.join(parcalar))
+    return out
