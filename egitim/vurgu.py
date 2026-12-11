@@ -214,8 +214,15 @@ def tam_duzelt(voice, metin, rapor=None, uzun=True, acik_e=True):
 
 # ---- 3. Şapka (^) kuralı: k, g, l'den sonra â/û inceltme işaretidir, uzunluk değil ----
 INCE = {'k': 'c', 'ɡ': 'ɟ', 'g': 'ɟ', 'ɫ': 'l'}
+# k/g/l'den sonra gelse de şapkanın inceltme değil UZUNLUK gösterdiği kelimeler (kök)
+SAPKA_UZUN = {'kâle': [True, False]}
+for _k, _b in SAPKA_UZUN.items(): UZUN[_k] = _b
+ekle('kâle', 1)
+KOKSABIT.add('kâle')
+
 def sapka_uygula(fon, kelime):
     w = low(re.split(r"[’']", kelime)[0])
+    if any(w.startswith(k) for k in SAPKA_UZUN): return fon
     hedef = []; say = 0
     for i, ch in enumerate(w):
         if ch in TV:
