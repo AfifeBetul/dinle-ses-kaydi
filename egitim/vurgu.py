@@ -221,7 +221,7 @@ def tam_duzelt(voice, metin, rapor=None, uzun=True, acik_e=True):
     return out
 
 # ---- 3. Şapka (^) kuralı: k, g, l'den sonra â/û inceltme işaretidir, uzunluk değil ----
-INCE = {'k': 'c', 'ɡ': 'ɟ', 'g': 'ɟ', 'ɫ': 'l'}
+INCE = {'k': 'kj', 'ɡ': 'ɟ', 'g': 'ɟ', 'ɫ': 'l'}
 # k/g/l'den sonra gelse de şapkanın inceltme değil UZUNLUK gösterdiği kelimeler (kök)
 SAPKA_UZUN = {'kâle': [True, False]}
 for _k, _b in SAPKA_UZUN.items(): UZUN[_k] = _b
@@ -243,7 +243,7 @@ def sapka_uygula(fon, kelime):
             if say in hedef:
                 j = i - 1
                 while j >= 0 and f[j] in 'ːˈˌ': j -= 1
-                if j >= 0 and f[j] in INCE: f[j] = INCE[f[j]]
+                if j >= 0 and f[j] in INCE: f[j] = INCE[f[j]]   # ince k: model 'c'yi az gördüğü için k+j
             say += 1
     return ''.join(f)
 
@@ -257,6 +257,9 @@ def uzun_uygula(fon, bayrak):          # 2. sürüm: model uzunluğu az duyuruyo
             say += 1
     return ''.join(out)
 
+# Dinleme testleriyle seçilen kelimeye özel fonem düzeltmeleri (kök: (eski, yeni))
+FONEM_OZEL = {'kâbe': ('aːːb', 'aːːbː')}   # Kâbe: b 'v'ye kaymasın
+
 _eski_tam = tam_duzelt
 def tam_duzelt(voice, metin, rapor=None, uzun=True, acik_e=True):
     satirlar = _eski_tam(voice, metin, rapor, uzun, acik_e)
@@ -268,6 +271,9 @@ def tam_duzelt(voice, metin, rapor=None, uzun=True, acik_e=True):
             w = kelimeler[k] if k < len(kelimeler) else ''; k += 1
             if w:
                 y = sapka_uygula(p, w)
+                kk = low(re.split(r"[’']", w)[0])
+                for kok_, (eski_, yeni_) in FONEM_OZEL.items():
+                    if kk.startswith(kok_): y = y.replace(eski_, yeni_, 1)
                 if rapor is not None and y != p: rapor.append(f'{w}: şapka/inceltme {p} → {y}')
                 parcalar[i] = y
         out.append(''.join(parcalar))
