@@ -261,7 +261,9 @@ def uzun_uygula(fon, bayrak):          # 2. sürüm: model uzunluğu az duyuruyo
     return ''.join(out)
 
 # Dinleme testleriyle seçilen kelimeye özel fonem düzeltmeleri (kök: (eski, yeni))
-FONEM_OZEL = {'kâbe': ('aːːb', 'aːːbː')}   # Kâbe: b 'v'ye kaymasın
+FONEM_OZEL = {'kâbe': ('aːːb', 'aːːbː'),   # Kâbe: b 'v'ye kaymasın
+              'dükkân': ('kːja', 'kcæ'), 'dükkan': ('kːa', 'kcæ')}   # dükkân: uzatma yok, 2. k ve a yumuşak (Afife seçti)
+for _w in ('dükkân', 'dükkan'): ekle(_w, 1); KOKSABIT.add(_w)   # vurgu ilk hecede, eklerde de
 
 _eski_tam = tam_duzelt
 def tam_duzelt(voice, metin, rapor=None, uzun=True, acik_e=True):
